@@ -1,3 +1,12 @@
+## 1.4.0
+
+### Features
+
+- Split the log list into a side-by-side list and details layout on wide (desktop) screens
+- Keep the details pane live as the selected request completes, and preserve the
+  selection across filter and search changes
+- Highlight the selected entry in the log list
+
 ## 1.3.0
 
 ### Features
