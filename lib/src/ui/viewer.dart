@@ -122,6 +122,10 @@ class _ListView extends StatefulWidget {
 }
 
 class _ListViewState extends State<_ListView> {
+  /// Above this width the list and the details share the screen side by side
+  /// instead of the details opening as a bottom sheet.
+  static const double _splitLayoutBreakpoint = 900;
+
   final _searchController = TextEditingController();
   final _scrollController = ScrollController();
 
@@ -130,6 +134,10 @@ class _ListViewState extends State<_ListView> {
   bool _showHttpLogs = true;
   bool _showMessageLogs = true;
   String _searchQuery = '';
+
+  /// Selected entry in the split layout. Stored by id so the details pane keeps
+  /// following the entry as it is updated in place (pending -> completed).
+  String? _selectedLogId;
 
   @override
   void dispose() {
@@ -176,37 +184,96 @@ class _ListViewState extends State<_ListView> {
     return filtered;
   }
 
+  LogEntry? _findLog(List<LogEntry> logs, String? id) {
+    if (id == null) return null;
+    for (final log in logs) {
+      if (log.id == id) return log;
+    }
+    return null;
+  }
+
+  void _openLog(LogEntry log, {required bool isSplit}) {
+    if (isSplit) {
+      setState(() => _selectedLogId = log.id);
+    } else {
+      showLogDetails(context, log: log);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
+    return StreamBuilder<List<LogEntry>>(
+      stream: Monitor.instance.logStream,
+      initialData: Monitor.instance.logs,
+      builder: (context, snapshot) {
+        final allLogs = snapshot.data ?? [];
+        final logs = _filterLogs(allLogs);
+
+        return LayoutBuilder(
+          builder: (context, constraints) {
+            final isSplit = constraints.maxWidth >= _splitLayoutBreakpoint;
+            final list = _buildList(
+              logs: logs,
+              isAbsoluteEmpty: allLogs.isEmpty,
+              isSplit: isSplit,
+            );
+
+            if (!isSplit) return list;
+
+            // Selection is resolved against the unfiltered list so the details
+            // stay open while the filters change.
+            final selected = _findLog(allLogs, _selectedLogId);
+
+            return Row(
+              children: [
+                Expanded(child: list),
+                const VerticalDivider(width: 1, color: CustomColors.divider),
+                Expanded(
+                  child: selected == null
+                      ? const _NoSelectionState()
+                      : LogDetailsPanel(
+                          key: ValueKey(selected.id),
+                          log: selected,
+                          onClose: () => setState(() => _selectedLogId = null),
+                        ),
+                ),
+              ],
+            );
+          },
+        );
+      },
+    );
+  }
+
+  Widget _buildList({
+    required List<LogEntry> logs,
+    required bool isAbsoluteEmpty,
+    required bool isSplit,
+  }) {
     return Column(
       children: [
         _buildSearchBar(),
         _buildFilterBar(),
         const Divider(height: 1),
         Expanded(
-          child: StreamBuilder<List<LogEntry>>(
-            stream: Monitor.instance.logStream,
-            initialData: Monitor.instance.logs,
-            builder: (context, snapshot) {
-              final allLogs = snapshot.data ?? [];
-              final logs = _filterLogs(allLogs);
-
-              if (logs.isEmpty) {
-                return _buildEmptyState(allLogs.isEmpty);
-              }
-
-              return ListView.builder(
-                controller: _scrollController,
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 16,
-                  vertical: 8,
+          child: logs.isEmpty
+              ? _buildEmptyState(isAbsoluteEmpty)
+              : ListView.builder(
+                  controller: _scrollController,
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 8,
+                  ),
+                  itemCount: logs.length,
+                  itemBuilder: (context, index) {
+                    final log = logs[index];
+                    return _LogEntryCard(
+                      log: log,
+                      selected: isSplit && log.id == _selectedLogId,
+                      onTap: () => _openLog(log, isSplit: isSplit),
+                    );
+                  },
                 ),
-                itemCount: logs.length,
-                itemBuilder: (context, index) =>
-                    _LogEntryCard(log: logs[index]),
-              );
-            },
-          ),
         ),
       ],
     );
@@ -355,39 +422,63 @@ class _ListViewState extends State<_ListView> {
 }
 
 class _LogEntryCard extends StatelessWidget {
-  const _LogEntryCard({required this.log});
+  const _LogEntryCard({
+    required this.log,
+    required this.selected,
+    required this.onTap,
+  });
   final LogEntry log;
+  final bool selected;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
     return switch (log) {
-      final HttpLogEntry entry => _HttpLogCard(entry: entry),
-      final MessageLogEntry entry => _MessageLogCard(entry: entry),
+      final HttpLogEntry entry => _HttpLogCard(
+        entry: entry,
+        selected: selected,
+        onTap: onTap,
+      ),
+      final MessageLogEntry entry => _MessageLogCard(
+        entry: entry,
+        selected: selected,
+        onTap: onTap,
+      ),
     };
   }
 }
 
 class _HttpLogCard extends StatelessWidget {
-  const _HttpLogCard({required this.entry});
+  const _HttpLogCard({
+    required this.entry,
+    required this.selected,
+    required this.onTap,
+  });
   final HttpLogEntry entry;
+  final bool selected;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
     return Card(
       margin: const EdgeInsets.only(bottom: 10),
+      color: selected ? CustomColors.surfaceContainerHigh : null,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(12),
         side: BorderSide(
-          color: entry.isError
+          color: selected
+              ? CustomColors.primary
+              : entry.isError
               ? CustomColors.error.withValues(alpha: .3)
               : entry.isPending
               ? CustomColors.warning.withValues(alpha: .3)
               : CustomColors.outlineVariant,
+          width: selected ? 1.5 : 1,
         ),
       ),
       child: InkWell(
         borderRadius: BorderRadius.circular(12),
-        onTap: () => showLogDetails(context, log: entry),
+        onTap: onTap,
         child: Padding(
           padding: const EdgeInsets.all(12),
           child: Column(
@@ -478,24 +569,34 @@ class _HttpLogCard extends StatelessWidget {
 }
 
 class _MessageLogCard extends StatelessWidget {
-  const _MessageLogCard({required this.entry});
+  const _MessageLogCard({
+    required this.entry,
+    required this.selected,
+    required this.onTap,
+  });
   final MessageLogEntry entry;
+  final bool selected;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
     return Card(
       margin: const EdgeInsets.only(bottom: 10),
+      color: selected ? CustomColors.surfaceContainerHigh : null,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(12),
         side: BorderSide(
-          color: entry.isError
+          color: selected
+              ? CustomColors.primary
+              : entry.isError
               ? CustomColors.error.withValues(alpha: .3)
               : CustomColors.outlineVariant,
+          width: selected ? 1.5 : 1,
         ),
       ),
       child: InkWell(
         borderRadius: BorderRadius.circular(12),
-        onTap: () => showLogDetails(context, log: entry),
+        onTap: onTap,
         child: Padding(
           padding: const EdgeInsets.all(12),
           child: Column(
@@ -541,6 +642,36 @@ class _MessageLogCard extends StatelessWidget {
               ],
             ],
           ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Placeholder shown in the details pane of the split layout when nothing is
+/// selected.
+class _NoSelectionState extends StatelessWidget {
+  const _NoSelectionState();
+
+  @override
+  Widget build(BuildContext context) {
+    return const ColoredBox(
+      color: CustomColors.surface,
+      child: Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(
+              Icons.ads_click_outlined,
+              size: 40,
+              color: CustomColors.outline,
+            ),
+            SizedBox(height: 12),
+            Text(
+              'Select a log to see details',
+              style: TextStyle(color: CustomColors.outline),
+            ),
+          ],
         ),
       ),
     );

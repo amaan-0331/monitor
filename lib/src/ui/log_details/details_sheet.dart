@@ -22,9 +22,45 @@ void showLogDetails(BuildContext context, {required LogEntry log}) {
   );
 }
 
+/// Non-modal details view used by the wide (desktop) split layout, where the
+/// details live in the side pane instead of a bottom sheet.
+class LogDetailsPanel extends StatelessWidget {
+  const LogDetailsPanel({required this.log, super.key, this.onClose});
+  final LogEntry log;
+  final VoidCallback? onClose;
+
+  @override
+  Widget build(BuildContext context) {
+    return switch (log) {
+      final HttpLogEntry entry => HttpLogDetailsSheet(
+        entry: entry,
+        embedded: true,
+        onClose: onClose,
+      ),
+      final MessageLogEntry entry => MessageLogDetailsSheet(
+        entry: entry,
+        embedded: true,
+        onClose: onClose,
+      ),
+    };
+  }
+}
+
 class HttpLogDetailsSheet extends StatelessWidget {
-  const HttpLogDetailsSheet({required this.entry, super.key});
+  const HttpLogDetailsSheet({
+    required this.entry,
+    super.key,
+    this.embedded = false,
+    this.onClose,
+  });
   final HttpLogEntry entry;
+
+  /// When true the details fill their parent instead of rendering as a
+  /// rounded, height-constrained bottom sheet.
+  final bool embedded;
+
+  /// Called instead of popping the route when [embedded].
+  final VoidCallback? onClose;
 
   static const _headerPadding = EdgeInsets.fromLTRB(16, 12, 8, 12);
   static const _tabBar = TabBar(
@@ -43,7 +79,33 @@ class HttpLogDetailsSheet extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final mediaQuery = MediaQuery.of(context);
-    final bottomPadding = mediaQuery.padding.bottom;
+    final bottomPadding = embedded ? 0.0 : mediaQuery.padding.bottom;
+
+    final content = DefaultTabController(
+      length: 3,
+      child: Column(
+        mainAxisSize: embedded ? MainAxisSize.max : MainAxisSize.min,
+        children: [
+          if (!embedded) const HandleBar(),
+          _buildHeader(context),
+          _tabBar,
+          const Divider(height: 1, color: CustomColors.divider),
+          Expanded(
+            child: TabBarView(
+              children: [
+                OverviewTab(entry: entry, bottomPadding: bottomPadding),
+                RequestTab(entry: entry, bottomPadding: bottomPadding),
+                ResponseTab(entry: entry, bottomPadding: bottomPadding),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+
+    if (embedded) {
+      return ColoredBox(color: CustomColors.surface, child: content);
+    }
 
     return Container(
       constraints: BoxConstraints(maxHeight: mediaQuery.size.height * 0.95),
@@ -51,27 +113,7 @@ class HttpLogDetailsSheet extends StatelessWidget {
         color: CustomColors.surface,
         borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
       ),
-      child: DefaultTabController(
-        length: 3,
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            const HandleBar(),
-            _buildHeader(context),
-            _tabBar,
-            const Divider(height: 1, color: CustomColors.divider),
-            Expanded(
-              child: TabBarView(
-                children: [
-                  OverviewTab(entry: entry, bottomPadding: bottomPadding),
-                  RequestTab(entry: entry, bottomPadding: bottomPadding),
-                  ResponseTab(entry: entry, bottomPadding: bottomPadding),
-                ],
-              ),
-            ),
-          ],
-        ),
-      ),
+      child: content,
     );
   }
 
@@ -90,16 +132,33 @@ class HttpLogDetailsSheet extends StatelessWidget {
               color: CustomColors.onSurface,
             ),
           ),
-          const Spacer(),
+          if (embedded) ...[
+            const SizedBox(width: 10),
+            Expanded(
+              child: Text(
+                entry.url,
+                style: const TextStyle(
+                  fontSize: 12,
+                  fontFamily: 'monospace',
+                  color: CustomColors.onSurfaceVariant,
+                ),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
+            ),
+          ] else
+            const Spacer(),
           IconButton(
             icon: const Icon(Icons.copy_outlined, size: 20),
             tooltip: 'Copy',
             onPressed: () => copyToClipboard(context, log: entry),
           ),
-          IconButton(
-            icon: const Icon(Icons.close, size: 20),
-            onPressed: () => Navigator.pop(context),
-          ),
+          if (!embedded || onClose != null)
+            IconButton(
+              icon: const Icon(Icons.close, size: 20),
+              tooltip: 'Close',
+              onPressed: onClose ?? () => Navigator.pop(context),
+            ),
         ],
       ),
     );
