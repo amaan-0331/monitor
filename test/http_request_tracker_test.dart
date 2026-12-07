@@ -113,7 +113,7 @@ void main() {
     streamManager.dispose();
   });
 
-  test('uses raw bytes and placeholder body when logRequestBody is true', () {
+  test('parses multipart from raw bytes when logRequestBody is true', () {
     const config = MonitorConfig(
       consoleFormat: ConsoleLogFormat.none,
     );
@@ -149,7 +149,11 @@ void main() {
 
     final entry = storage.getLog(id)! as HttpLogEntry;
     expect(entry.multipartInfo, isNotNull);
-    expect(entry.requestBody, entry.multipartInfo!.placeholderBody);
+    expect(entry.multipartInfo!.fileCount, 1);
+    expect(entry.multipartInfo!.fieldCount, 1);
+    // The tracker stores the caller's body as-is (no placeholder). Only raw
+    // bytes were given here, so there is no text body.
+    expect(entry.requestBody, isNull);
     expect(entry.requestSize, bodyBytes.length);
 
     streamManager.dispose();
