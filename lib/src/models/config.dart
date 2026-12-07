@@ -26,7 +26,7 @@ enum ConsoleLogFormat {
 /// Monitor configuration with all customization options
 @immutable
 class MonitorConfig {
-  const MonitorConfig({
+  const new({
     // Storage defaults
     this.maxLogs = 500,
     this.enableLogStorage = true,

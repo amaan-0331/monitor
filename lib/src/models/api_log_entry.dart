@@ -1,13 +1,13 @@
 import 'dart:convert';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:monitor/src/models/multipart_info.dart';
 import 'package:monitor/src/ui/theme.dart';
 
 /// Base sealed class for all log entries
 sealed class LogEntry {
-  LogEntry({
+  new({
     required this.id,
     required this.timestamp,
   });
@@ -29,7 +29,7 @@ sealed class LogEntry {
 
 /// HTTP request/response lifecycle entry
 final class HttpLogEntry extends LogEntry {
-  HttpLogEntry({
+  new({
     required super.id,
     required super.timestamp,
     required this.method,
@@ -206,7 +206,7 @@ final class HttpLogEntry extends LogEntry {
 
 /// Simple message log entry (info, warning, error)
 final class MessageLogEntry extends LogEntry {
-  MessageLogEntry({
+  new({
     required super.id,
     required super.timestamp,
     required this.level,
@@ -241,7 +241,7 @@ enum HttpLogState {
   timeout('TIMEOUT')
   ;
 
-  const HttpLogState(this.label);
+  new(this.label);
   final String label;
 
   Color get color {
@@ -265,7 +265,7 @@ enum MessageLevel {
   error('ERROR')
   ;
 
-  const MessageLevel(this.label);
+  new(this.label);
   final String label;
 
   Color get color {

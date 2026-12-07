@@ -1,9 +1,9 @@
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:monitor/src/ui/theme.dart';
 
 class IntSetting extends StatefulWidget {
-  const IntSetting({
+  const new({
     required this.title,
     required this.value,
     required this.onChanged,

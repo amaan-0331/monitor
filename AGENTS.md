@@ -117,7 +117,7 @@ flutter pub publish --dry-run
 1. Use `const` constructors when possible:
 
    ```dart
-   const _Badge({required this.label, required this.color});
+   const new({required this.label, required this.color});
    ```
 
 2. Private widgets use underscore prefix:
@@ -129,7 +129,7 @@ flutter pub publish --dry-run
 3. Use `super.key` in widget constructors:
 
    ```dart
-   const MonitorView({super.key});
+   const new({super.key});
    ```
 
 4. Dispose controllers in StatefulWidget:
@@ -180,7 +180,7 @@ Use private constructor with static instance:
 
 ```dart
 class Monitor {
-  Monitor._();
+  new _();
   static final Monitor _instance = Monitor._();
   static Monitor get instance => _instance;
 }
@@ -226,8 +226,8 @@ String get durationText => '${duration!.inMilliseconds}ms';
 
 ## Notes
 
-- SDK constraint: `^3.10.4`
-- Flutter constraint: `>=1.17.0`
+- SDK constraint: `^3.13.0`
+- Flutter constraint: `>=3.47.0`
 - No test files exist currently - add tests in `test/` directory following `*_test.dart` naming
 - Public API exports only: `Monitor` class and `MonitorView` widget
 - Package exports: [lib/monitor.dart](lib/monitor.dart) re-exports `src/monitor.dart` (facade), `src/ui/viewer.dart`, and `src/models/config.dart`

@@ -6,7 +6,7 @@ import 'package:monitor/src/utils/color_support.dart';
 import 'package:monitor/src/utils/formatters.dart';
 
 class ConsolePrinter {
-  ConsolePrinter(this._config, this._redactor);
+  new(this._config, this._redactor);
   final MonitorConfig _config;
   final MonitorRedactor _redactor;
 

@@ -3,7 +3,6 @@ import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:monitor/src/models/multipart_info.dart';
 import 'package:monitor/src/utils/multipart_parser.dart';
 
 Uint8List buildMultipartBytes({
@@ -110,10 +109,10 @@ void main() {
     expect(parsed.fieldCount, 1);
 
     final fieldPart = parsed.parts.firstWhere(
-      (MultipartPartInfo part) => !part.isFile,
+      (part) => !part.isFile,
     );
     final filePart = parsed.parts.firstWhere(
-      (MultipartPartInfo part) => part.isFile,
+      (part) => part.isFile,
     );
 
     expect(fieldPart.name, 'field1');
@@ -146,10 +145,10 @@ void main() {
     expect(parsed.parts.length, 2);
 
     final fieldPart = parsed.parts.firstWhere(
-      (MultipartPartInfo part) => !part.isFile,
+      (part) => !part.isFile,
     );
     final filePart = parsed.parts.firstWhere(
-      (MultipartPartInfo part) => part.isFile,
+      (part) => part.isFile,
     );
 
     expect(fieldPart.size, fieldValue.length);

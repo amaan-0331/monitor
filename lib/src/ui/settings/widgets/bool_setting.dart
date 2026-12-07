@@ -1,8 +1,8 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:monitor/src/ui/theme.dart';
 
 class BoolSetting extends StatelessWidget {
-  const BoolSetting({
+  const new({
     required this.title,
     required this.value,
     required this.onChanged,

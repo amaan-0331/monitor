@@ -2,7 +2,7 @@ import 'package:monitor/src/models/api_log_entry.dart';
 import 'package:monitor/src/models/config.dart';
 
 class MonitorStorage {
-  MonitorStorage(this._config);
+  new(this._config);
 
   MonitorConfig _config;
   final Map<String, LogEntry> _logsById = {};

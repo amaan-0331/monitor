@@ -5,7 +5,7 @@ import 'package:monitor/src/output/console_printer.dart';
 import 'package:monitor/src/utils/id_generator.dart';
 
 class MessageLogger {
-  MessageLogger({
+  new({
     required this.storage,
     required this.printer,
     required this.streamManager,

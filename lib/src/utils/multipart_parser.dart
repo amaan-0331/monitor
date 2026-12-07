@@ -5,7 +5,7 @@ import 'package:monitor/src/models/multipart_info.dart';
 
 /// Utility class to parse multipart/form-data requests
 class MultipartParser {
-  MultipartParser._();
+  new _();
 
   /// Check if the content type indicates a multipart request
   static bool isMultipart(Map<String, String>? headers) {

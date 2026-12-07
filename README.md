@@ -23,7 +23,7 @@ Add the dependency:
 
 ```yaml
 dependencies:
-  monitor: ^0.1.0
+  monitor: ^2.0.0
 ```
 
 Alternatively:
@@ -43,7 +43,7 @@ import 'package:monitor/monitor.dart';
 Initialize the package once at app startup, providing an optional configuration:
 
 ```dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:monitor/monitor.dart';
 
 void main() {

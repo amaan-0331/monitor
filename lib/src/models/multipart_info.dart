@@ -3,7 +3,7 @@ import 'package:flutter/foundation.dart';
 /// Information about a single part in a multipart request
 @immutable
 class MultipartPartInfo {
-  const MultipartPartInfo({
+  const new({
     required this.name,
     required this.size,
     required this.isFile,
@@ -63,7 +63,7 @@ class MultipartPartInfo {
 /// Aggregated information about a multipart/form-data request
 @immutable
 class MultipartInfo {
-  MultipartInfo({
+  new({
     required this.parts,
     required this.boundary,
   }) : fileCount = _countFiles(parts),

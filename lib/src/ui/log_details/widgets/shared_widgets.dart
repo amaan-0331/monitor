@@ -1,8 +1,8 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:monitor/src/ui/theme.dart';
 
 class HandleBar extends StatelessWidget {
-  const HandleBar({super.key});
+  const new({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -21,7 +21,7 @@ class HandleBar extends StatelessWidget {
 }
 
 class Section extends StatelessWidget {
-  const Section({required this.title, required this.child, super.key});
+  const new({required this.title, required this.child, super.key});
   final String title;
   final Widget child;
 
@@ -46,7 +46,7 @@ class Section extends StatelessWidget {
 }
 
 class InfoGrid extends StatelessWidget {
-  const InfoGrid({required this.items, super.key});
+  const new({required this.items, super.key});
   final List<(String, String)> items;
 
   static const _labelStyle = TextStyle(
@@ -84,7 +84,7 @@ class InfoGrid extends StatelessWidget {
 }
 
 class CodeBlock extends StatelessWidget {
-  const CodeBlock({required this.code, super.key, this.isError = false});
+  const new({required this.code, super.key, this.isError = false});
   final String code;
   final bool isError;
 
@@ -121,7 +121,7 @@ class CodeBlock extends StatelessWidget {
 }
 
 class ModeChip extends StatelessWidget {
-  const ModeChip({
+  const new({
     required this.label,
     required this.selected,
     required this.onTap,

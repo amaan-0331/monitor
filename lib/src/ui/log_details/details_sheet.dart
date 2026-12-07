@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:monitor/src/models/api_log_entry.dart';
 import 'package:monitor/src/models/multipart_info.dart';
 import 'package:monitor/src/ui/log_details/message_log_details_sheet.dart';
@@ -25,7 +25,7 @@ void showLogDetails(BuildContext context, {required LogEntry log}) {
 /// Non-modal details view used by the wide (desktop) split layout, where the
 /// details live in the side pane instead of a bottom sheet.
 class LogDetailsPanel extends StatelessWidget {
-  const LogDetailsPanel({required this.log, super.key, this.onClose});
+  const new({required this.log, super.key, this.onClose});
   final LogEntry log;
   final VoidCallback? onClose;
 
@@ -47,7 +47,7 @@ class LogDetailsPanel extends StatelessWidget {
 }
 
 class HttpLogDetailsSheet extends StatelessWidget {
-  const HttpLogDetailsSheet({
+  const new({
     required this.entry,
     super.key,
     this.embedded = false,
@@ -166,7 +166,7 @@ class HttpLogDetailsSheet extends StatelessWidget {
 }
 
 class StateBadge extends StatelessWidget {
-  const StateBadge({
+  const new({
     required this.entry,
     super.key,
   });
@@ -208,7 +208,7 @@ class StateBadge extends StatelessWidget {
 }
 
 class OverviewTab extends StatelessWidget {
-  const OverviewTab({
+  const new({
     required this.entry,
     required this.bottomPadding,
     super.key,
@@ -254,7 +254,7 @@ class OverviewTab extends StatelessWidget {
 }
 
 class RequestTab extends StatelessWidget {
-  const RequestTab({
+  const new({
     required this.entry,
     required this.bottomPadding,
     super.key,
@@ -309,7 +309,7 @@ class RequestTab extends StatelessWidget {
 
 /// Widget to display multipart request parts
 class _MultipartInfoWidget extends StatelessWidget {
-  const _MultipartInfoWidget({required this.info});
+  const new({required this.info});
   final MultipartInfo info;
 
   @override
@@ -358,7 +358,7 @@ class _MultipartInfoWidget extends StatelessWidget {
 }
 
 class ResponseTab extends StatelessWidget {
-  const ResponseTab({
+  const new({
     required this.entry,
     required this.bottomPadding,
     super.key,

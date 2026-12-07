@@ -1,7 +1,7 @@
 import 'dart:async' show Stream;
 import 'dart:typed_data';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:monitor/src/core/monitor_storage.dart';
 import 'package:monitor/src/core/stream_controller_manager.dart';
@@ -13,7 +13,7 @@ import 'package:monitor/src/tracking/http_request_tracker.dart';
 import 'package:monitor/src/tracking/message_logger.dart';
 
 class Monitor {
-  Monitor._();
+  new _();
 
   static final Monitor _instance = Monitor._();
   static Monitor get instance {

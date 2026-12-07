@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:monitor/monitor.dart';
 import 'package:monitor/src/models/api_log_entry.dart';
@@ -6,7 +6,7 @@ import 'package:monitor/src/ui/log_details/details_sheet.dart';
 import 'package:monitor/src/ui/theme.dart';
 
 class TableLogViewer extends StatefulWidget {
-  const TableLogViewer({super.key});
+  const new({super.key});
 
   @override
   State<TableLogViewer> createState() => _TableLogViewerState();
@@ -270,7 +270,7 @@ class _TableLogViewerState extends State<TableLogViewer> {
 }
 
 class LogDataSource extends DataTableSource {
-  LogDataSource({required this.logs, required this.onRowTap});
+  new({required this.logs, required this.onRowTap});
 
   final List<LogEntry> logs;
   final void Function(LogEntry log) onRowTap;

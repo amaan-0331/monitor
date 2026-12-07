@@ -1,8 +1,7 @@
 import 'dart:convert';
 
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-
+import 'package:material_ui/material_ui.dart';
 import 'package:monitor/src/models/api_log_entry.dart';
 
 void copyToClipboard(BuildContext context, {required LogEntry log}) {

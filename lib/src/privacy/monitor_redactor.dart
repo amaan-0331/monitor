@@ -3,7 +3,7 @@ import 'package:monitor/src/models/config.dart';
 import 'package:monitor/src/utils/formatters.dart';
 
 class MonitorRedactor {
-  MonitorRedactor(this._config);
+  new(this._config);
   final MonitorConfig _config;
 
   Map<String, String> redactHeaders(Map<String, String> headers) {

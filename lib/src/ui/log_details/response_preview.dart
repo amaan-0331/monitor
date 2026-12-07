@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:monitor/src/models/api_log_entry.dart';
 import 'package:monitor/src/ui/log_details/syntax_highlighter.dart';
 import 'package:monitor/src/ui/log_details/widgets/shared_widgets.dart';
@@ -18,7 +18,7 @@ const bool _kEnableHtmlWrapping = false;
 enum PreviewMode { json, raw, html }
 
 class ResponsePreview extends StatefulWidget {
-  const ResponsePreview({required this.entry, super.key});
+  const new({required this.entry, super.key});
   final HttpLogEntry entry;
 
   @override

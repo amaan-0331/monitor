@@ -12,7 +12,7 @@ import 'package:monitor/src/utils/id_generator.dart';
 import 'package:monitor/src/utils/multipart_parser.dart';
 
 class HttpRequestTracker {
-  HttpRequestTracker({
+  new({
     required this.storage,
     required this.printer,
     required this.redactor,

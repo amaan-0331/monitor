@@ -1,11 +1,11 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:monitor/src/models/api_log_entry.dart';
 import 'package:monitor/src/ui/log_details/widgets/shared_widgets.dart';
 import 'package:monitor/src/ui/theme.dart';
 import 'package:monitor/src/utils/functions.dart';
 
 class MessageLogDetailsSheet extends StatelessWidget {
-  const MessageLogDetailsSheet({
+  const new({
     required this.entry,
     super.key,
     this.embedded = false,

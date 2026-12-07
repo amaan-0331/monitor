@@ -1,8 +1,8 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:monitor/src/ui/theme.dart';
 
 class EmptyState extends StatelessWidget {
-  const EmptyState({required this.message, super.key});
+  const new({required this.message, super.key});
   final String message;
 
   @override
@@ -20,7 +20,7 @@ class EmptyState extends StatelessWidget {
 }
 
 class PendingState extends StatelessWidget {
-  const PendingState({required this.url, super.key});
+  const new({required this.url, super.key});
   final String url;
 
   @override
@@ -64,7 +64,7 @@ class PendingState extends StatelessWidget {
 }
 
 class LoadingBlock extends StatelessWidget {
-  const LoadingBlock({required this.message, super.key});
+  const new({required this.message, super.key});
   final String message;
 
   @override
@@ -98,7 +98,7 @@ class LoadingBlock extends StatelessWidget {
 }
 
 class ErrorBlock extends StatelessWidget {
-  const ErrorBlock({required this.message, super.key});
+  const new({required this.message, super.key});
   final String message;
 
   @override

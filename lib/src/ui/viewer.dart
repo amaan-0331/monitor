@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:monitor/monitor.dart';
 import 'package:monitor/src/models/api_log_entry.dart';
@@ -25,7 +25,7 @@ void showMonitor() {
 
 /// The main view displaying the list of intercepted network traffic.
 class MonitorView extends StatelessWidget {
-  const MonitorView({super.key});
+  const new({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -44,7 +44,7 @@ class MonitorView extends StatelessWidget {
 }
 
 class MonitorDashboard extends StatefulWidget {
-  const MonitorDashboard({super.key});
+  const new({super.key});
 
   @override
   State<MonitorDashboard> createState() => _MonitorDashboardState();
@@ -115,7 +115,7 @@ class _MonitorDashboardState extends State<MonitorDashboard> {
 }
 
 class _ListView extends StatefulWidget {
-  const _ListView();
+  const new();
 
   @override
   State<_ListView> createState() => _ListViewState();
@@ -422,7 +422,7 @@ class _ListViewState extends State<_ListView> {
 }
 
 class _LogEntryCard extends StatelessWidget {
-  const _LogEntryCard({
+  const new({
     required this.log,
     required this.selected,
     required this.onTap,
@@ -449,7 +449,7 @@ class _LogEntryCard extends StatelessWidget {
 }
 
 class _HttpLogCard extends StatelessWidget {
-  const _HttpLogCard({
+  const new({
     required this.entry,
     required this.selected,
     required this.onTap,
@@ -569,7 +569,7 @@ class _HttpLogCard extends StatelessWidget {
 }
 
 class _MessageLogCard extends StatelessWidget {
-  const _MessageLogCard({
+  const new({
     required this.entry,
     required this.selected,
     required this.onTap,
@@ -651,7 +651,7 @@ class _MessageLogCard extends StatelessWidget {
 /// Placeholder shown in the details pane of the split layout when nothing is
 /// selected.
 class _NoSelectionState extends StatelessWidget {
-  const _NoSelectionState();
+  const new();
 
   @override
   Widget build(BuildContext context) {
@@ -680,7 +680,7 @@ class _NoSelectionState extends StatelessWidget {
 
 /// Helper Widgets for the Card
 class _Badge extends StatelessWidget {
-  const _Badge({required this.label, required this.color});
+  const new({required this.label, required this.color});
   final String label;
   final Color color;
 
@@ -705,7 +705,7 @@ class _Badge extends StatelessWidget {
 }
 
 class _StatusIndicator extends StatelessWidget {
-  const _StatusIndicator({required this.code, required this.color});
+  const new({required this.code, required this.color});
   final int code;
   final Color color;
 
@@ -733,7 +733,7 @@ class _StatusIndicator extends StatelessWidget {
 }
 
 class _InfoTag extends StatelessWidget {
-  const _InfoTag({required this.icon, required this.label});
+  const new({required this.icon, required this.label});
   final IconData icon;
   final String label;
 

@@ -1,3 +1,17 @@
+## 2.0.0
+
+### Breaking Changes
+
+- Migrate from the framework's `package:flutter/material.dart` to the standalone
+  `material_ui` package, as described in Flutter's Material/Cupertino decoupling
+  migration guide
+- Require Flutter 3.47.0 or later and Dart 3.13.0 or later
+
+### Chores
+
+- Upgrade `very_good_analysis` to ^11.1.0
+- Verify the package against Flutter 3.50.2
+
 ## 1.4.0
 
 ### Features

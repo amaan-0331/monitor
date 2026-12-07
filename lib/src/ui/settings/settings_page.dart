@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:monitor/monitor.dart';
 import 'package:monitor/src/ui/settings/widgets/bool_setting.dart';
 import 'package:monitor/src/ui/settings/widgets/enum_setting.dart';
@@ -7,7 +7,7 @@ import 'package:monitor/src/ui/settings/widgets/string_list_setting.dart';
 import 'package:monitor/src/ui/theme.dart';
 
 class MonitorSettingsPage extends StatefulWidget {
-  const MonitorSettingsPage({super.key});
+  const new({super.key});
 
   @override
   State<MonitorSettingsPage> createState() => _MonitorSettingsPageState();
